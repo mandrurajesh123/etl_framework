@@ -1,0 +1,7 @@
+{
+    "environment":"prod",
+
+    "load_type":"FULL_REFRESH",
+
+    "batch_prefix":"BATCH"
+}

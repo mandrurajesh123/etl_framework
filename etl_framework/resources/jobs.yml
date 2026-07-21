@@ -1,0 +1,72 @@
+resources:
+
+  jobs:
+
+    enterprise_etl:
+
+      name: Enterprise ETL Framework
+
+      parameters:
+
+        - name: catalog
+          default: ${var.catalog}
+
+        - name: bronze_schema
+          default: ${var.bronze_schema}
+
+        - name: silver_schema
+          default: ${var.silver_schema}
+
+        - name: gold_schema
+          default: ${var.gold_schema}
+
+        - name: audit_schema
+          default: ${var.audit_schema}
+
+        - name: source_path
+          default: ${var.source_path}
+
+        - name: archive_path
+          default: ${var.archive_path}
+
+        - name: batch_id
+          default: ""
+
+      tasks:
+
+        - task_key: run_pipeline
+
+          description: Execute complete metadata driven ETL Pipeline
+
+          notebook_task:
+
+            notebook_path: ${workspace.file_path}/src/run_pipeline.py
+
+            base_parameters:
+
+              catalog: "{{job.parameters.catalog}}"
+
+              bronze_schema: "{{job.parameters.bronze_schema}}"
+
+              silver_schema: "{{job.parameters.silver_schema}}"
+
+              gold_schema: "{{job.parameters.gold_schema}}"
+
+              audit_schema: "{{job.parameters.audit_schema}}"
+
+              source_path: "{{job.parameters.source_path}}"
+
+              archive_path: "{{job.parameters.archive_path}}"
+
+              batch_id: "{{job.parameters.batch_id}}"
+
+          timeout_seconds: 7200
+
+          max_retries: 1
+
+          min_retry_interval_millis: 300000
+
+      permissions:
+
+        - user_name: mandrurajesh89@gmail.com
+          level: CAN_MANAGE

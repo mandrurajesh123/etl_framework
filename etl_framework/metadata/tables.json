@@ -1,0 +1,34 @@
+{
+  "tables": [
+    {
+      "table_name": "customer",
+      "file_name": "customer.csv",
+      "primary_key": "customer_id",
+      "schema": "customer",
+      "active": true,
+      "trim_columns": true,
+      "remove_duplicates": true,
+      "remove_null_primary_key": true
+    },
+    {
+      "table_name": "product",
+      "file_name": "product.csv",
+      "primary_key": "product_id",
+      "schema": "product",
+      "active": true,
+      "trim_columns": true,
+      "remove_duplicates": true,
+      "remove_null_primary_key": true
+    },
+    {
+      "table_name": "orders",
+      "file_name": "order.csv",
+      "primary_key": "order_id",
+      "schema": "orders",
+      "active": true,
+      "trim_columns": true,
+      "remove_duplicates": true,
+      "remove_null_primary_key": true
+    }
+  ]
+}
